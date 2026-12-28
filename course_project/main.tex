@@ -9,7 +9,7 @@
   \usepackage{cmap}
 \else
   \usepackage{fontspec}
-  \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+  \setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf]
 \fi
 \usepackage[english,bulgarian]{babel}
 \usepackage[a4paper,margin=2cm]{geometry}
@@ -30,6 +30,7 @@
 \definecolor{tkfill}{HTML}{FFF3B0}
 \definecolor{tkdraw}{HTML}{C9A227}
 \definecolor{msfill}{HTML}{8C2F1B}
+\definecolor{label}{HTML}{7A5C0A}
 \definecolor{mtfill}{HTML}{FFF9DD}
 
 \setlist{nosep,leftmargin=1.3em}
@@ -46,7 +47,11 @@
 
 % Задача в таблица 2: заглавие с месец вдясно, описание и подредени полета
 \newcommand{\taskhead}[3]{\textbf{Задача #1. #2}\hfill\textcolor{black!60}{месец #3}}
-\newcommand{\taskitem}[2]{\hangindent=1.2em\hangafter=1\hspace*{1.2em}\llap{\textcolor{wpdraw}{\textbullet}\hspace{0.45em}}\textit{#1:} #2}
+\newcommand{\taskitem}[2]{\hangindent=1.2em\hangafter=1\hspace*{1.2em}\llap{\textcolor{wpdraw}{\textbullet}\hspace{0.45em}}\textcolor{label}{#1:} #2}
+
+% Без курсив: продължение на таблица (сиво) и подзаглавие в началото на абзац
+\newcommand{\contd}[1]{\textcolor{black!60}{#1}}
+\newcommand{\runin}[1]{\textbf{\textcolor{label}{#1}}}
 
 % WBS
 \newcommand{\wbsnohyph}{\hyphenpenalty=10000\relax\hbadness=10000\relax}
@@ -100,7 +105,7 @@
 
 \textbf{Необходимост от проекта.} Организацията, за която е проектът, поддържа облачна платформа с няколко landscape-а и среди. Според таблото на прототипа ни само за 24 часа в три от средите (dev, staging, int-prod) са отворени 46 алерта, 26 от тях критични, и нито един не е отбелязан като решен. За всеки дежурният сам преценява дали е истински, къде е причината и чий е компонентът. Това води до забавяне, грешни ескалации и нарушени SLA. Темата отговаря и на приоритетите на европейско и национално ниво. Директивата NIS2~\cite{nis2}, въведена у нас с измененията в Закона за киберсигурност от февруари 2026~г.~\cite{zks}, изисква ранно предупреждение за значим инцидент до 24 часа. Програмата „Цифрово десетилетие“~\cite{ddpp} цели до 2030~г. поне 75\% от предприятията в ЕС да използват облачни услуги, големи данни или изкуствен интелект, а надеждното и сигурно ползване на тези технологии е сред темите и на националната стратегия за цифрова трансформация~\cite{ctb}.
 
-\textbf{Клиенти и целева група.} Преките клиенти са около 40 дежурни DevOps и SRE инженери и собствениците на услуги от около 30 екипа. Те получават алерта заедно с готов анализ (логове, засегнати услуги, вероятна причина), един изглед за всички среди и по-малко шум. За организацията ползата е по-нисък MTTR, по-малко нарушени SLA и проследимост за NIS2, а за крайните клиенти: по-редки и по-кратки прекъсвания. Таблицата по-долу описва заинтересованите лица. \emph{Вътрешни} са тези, които изпълняват работа в проекта, а \emph{външни} са всички останали, дори когато работят в същата организация.
+\textbf{Клиенти и целева група.} Преките клиенти са около 40 дежурни DevOps и SRE инженери и собствениците на услуги от около 30 екипа. Те получават алерта заедно с готов анализ (логове, засегнати услуги, вероятна причина), един изглед за всички среди и по-малко шум. За организацията ползата е по-нисък MTTR, по-малко нарушени SLA и проследимост за NIS2, а за крайните клиенти: по-редки и по-кратки прекъсвания. Таблицата по-долу описва заинтересованите лица. \textbf{Вътрешни} са тези, които изпълняват работа в проекта, а \textbf{външни} са всички останали, дори когато работят в същата организация.
 
 {\footnotesize
 \begin{xltabular}{\textwidth}{@{}L{3.7cm}L{5.2cm}Y@{}}
@@ -280,12 +285,12 @@ SRE инженер от дежурните & По-малко шум, вярна 
   wp/.style={draw=wpdraw, fill=tkfill, rounded corners=2pt, align=center, font=\scriptsize, minimum height=1.75cm, text width=2.62cm, inner sep=3pt},
   ar/.style={-{Stealth[length=2mm]}, draw=black!70, thick},
   lb/.style={font=\tiny, align=center, text=black!75}]
-\node[wp] (w1) at (0,0) {\textbf{РП1} Анализ и\\проектиране\\м. 1--2, MS1\\[2pt]\tiny\itshape изисквания, архитектура, базови стойности};
-\node[wp] (w2) at (3.45,0) {\textbf{РП2} Приемане и\\разпространение\\м. 2--4, MS2\\[2pt]\tiny\itshape нормализирани и маскирани данни};
-\node[wp] (w3) at (6.9,1.3) {\textbf{РП3}\\AI агенти за\\разследване\\м. 3--6, MS3\\[2pt]\tiny\itshape доклад и хипотеза за причината};
-\node[wp] (w4) at (6.9,-1.3) {\textbf{РП4}\\Класификация и\\самообучение\\м. 3--7, MS4\\[2pt]\tiny\itshape категория с вероятност};
-\node[wp] (w5) at (10.35,0) {\textbf{РП5} Оперативна\\реакция\\м. 5--7, MS5\\[2pt]\tiny\itshape насочване, тикети,\\проверки};
-\node[wp] (w6) at (13.8,0) {\textbf{РП6} Внедряване,\\валидиране, оценка\\м. 6--9, MS6\\[2pt]\tiny\itshape работеща система и измерен ефект};
+\node[wp] (w1) at (0,0) {\textbf{РП1} Анализ и\\проектиране\\м. 1--2, MS1\\[2pt]\tiny изисквания, архитектура, базови стойности};
+\node[wp] (w2) at (3.45,0) {\textbf{РП2} Приемане и\\разпространение\\м. 2--4, MS2\\[2pt]\tiny нормализирани и маскирани данни};
+\node[wp] (w3) at (6.9,1.3) {\textbf{РП3}\\AI агенти за\\разследване\\м. 3--6, MS3\\[2pt]\tiny доклад и хипотеза за причината};
+\node[wp] (w4) at (6.9,-1.3) {\textbf{РП4}\\Класификация и\\самообучение\\м. 3--7, MS4\\[2pt]\tiny категория с вероятност};
+\node[wp] (w5) at (10.35,0) {\textbf{РП5} Оперативна\\реакция\\м. 5--7, MS5\\[2pt]\tiny насочване, тикети,\\проверки};
+\node[wp] (w6) at (13.8,0) {\textbf{РП6} Внедряване,\\валидиране, оценка\\м. 6--9, MS6\\[2pt]\tiny работеща система и измерен ефект};
 \draw[ar] (w1) -- (w2);
 \draw[ar] (w2.east) -- ++(0.35,0) |- (w3.west);
 \draw[ar] (w2.east) -- ++(0.35,0) |- (w4.west);
@@ -311,7 +316,7 @@ SRE инженер от дежурните & По-малко шум, вярна 
 \caption{Описание на работен пакет РП1}\label{tab:wp1}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.1 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.1 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -373,7 +378,7 @@ D1.5. Архитектурен документ на YTKI, месец 2\\
 \caption{Описание на работен пакет РП2}\label{tab:wp2}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.2 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.2 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -435,7 +440,7 @@ D2.5. Компонент за маскиране на чувствителни �
 \caption{Описание на работен пакет РП3}\label{tab:wp3}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.3 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.3 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -497,7 +502,7 @@ D3.5. Настроени агенти със защитни механизми �
 \caption{Описание на работен пакет РП4}\label{tab:wp4}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.4 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.4 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -559,7 +564,7 @@ D4.5. Финален класификатор с описание на точн�
 \caption{Описание на работен пакет РП5}\label{tab:wp5}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.5 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.5 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -621,7 +626,7 @@ D5.5. Генератор на доклади за ранно предупреж�
 \caption{Описание на работен пакет РП6}\label{tab:wp6}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.6 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.6 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -683,7 +688,7 @@ D6.5. Доклад от пилота и оценка на ефекта спря�
 \caption{Описание на работен пакет РП7}\label{tab:wp7}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.7 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.7 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -736,7 +741,7 @@ D7.4. Финална презентация и публикация, месец 
 \caption{Описание на работен пакет РП8}\label{tab:wp8}\\
 \toprule
 \endfirsthead
-\multicolumn{1}{@{}l@{}}{\textit{Таблица 2.8 (продължение)}}\\ \midrule
+\multicolumn{1}{@{}l@{}}{\contd{Таблица 2.8 (продължение)}}\\ \midrule
 \endhead
 \bottomrule
 \endlastfoot
@@ -799,7 +804,7 @@ D8.4. Финален отчет и протокол за приемане, ме�
   group/.style={draw=wpdraw, fill=wpfill}, group height=0.38, group peaks height=0.14, group peaks tip position=0,
   group label font=\scriptsize\bfseries,
   milestone/.append style={draw=msfill, fill=msfill}, milestone height=0.62,
-  milestone label font=\scriptsize\itshape\color{msfill},
+  milestone label font=\scriptsize\color{msfill},
   canvas/.style={draw=black!40}
 ]{1}{18}
 \gantttitle{Месец от началото на проекта}{18}\\
@@ -879,7 +884,7 @@ D8.4. Финален отчет и протокол за приемане, ме�
 \textbf{Резултат номер} & \textbf{Заглавие на резултат} & \textbf{Индикативни човеко-месеци} & \textbf{Тип} & \textbf{Дата на представяне (месец)}\\
 \midrule
 \endfirsthead
-\multicolumn{5}{@{}l}{\textit{Таблица 3 (продължение)}}\\
+\multicolumn{5}{@{}l}{\contd{Таблица 3 (продължение)}}\\
 \toprule
 \textbf{Резултат номер} & \textbf{Заглавие на резултат} & \textbf{Индикативни човеко-месеци} & \textbf{Тип} & \textbf{Дата на представяне (месец)}\\
 \midrule
@@ -955,7 +960,7 @@ D8.4 & Финален отчет и протокол за приемане & 0,7
 \textbf{Задача} & \textbf{ч.м.} & \textbf{А: труд} & \textbf{В: други} & \textbf{Г: подизп.} & \textbf{За какво са разходите В и Г}\\
 \midrule
 \endfirsthead
-\multicolumn{6}{@{}l}{\textit{Ресурси и преки разходи по задачи (продължение)}}\\
+\multicolumn{6}{@{}l}{\contd{Ресурси и преки разходи по задачи (продължение)}}\\
 \toprule
 \textbf{Задача} & \textbf{ч.м.} & \textbf{А: труд} & \textbf{В: други} & \textbf{Г: подизп.} & \textbf{За какво са разходите В и Г}\\
 \midrule
@@ -1088,7 +1093,7 @@ D8.4 & Финален отчет и протокол за приемане & 0,7
 \begin{tikzpicture}[
   bx/.style={draw=wpdraw, fill=tkfill, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt},
   ln/.style={draw=wpdraw, line width=0.6pt},
-  lv/.style={font=\scriptsize\itshape, text=black!65, align=left, anchor=west}]
+  lv/.style={font=\scriptsize, text=black!65, align=left, anchor=west}]
 \node[bx, fill=wpfill, text width=6.6cm] (uk) at (6.6,0) {\textbf{Управляващ комитет}\\спонсор, дежурни екипи, сигурност};
 \node[bx, fill=wpfill!60, text width=6.6cm] (pm) at (6.6,-1.45) {\textbf{Ръководител на проекта (РП8)}\\мениджмънт борд с ръководителите на РП};
 \foreach \i/\n/\r in {1/РП1/Софтуерен архитект,2/РП2/Платформен инженер,3/РП3/{AI/LLM инженер},4/РП4/Data scientist,5/РП5/DevOps инженер 1,6/РП6/DevOps инженер 2,7/РП7/Бизнес анализатор}{
@@ -1097,7 +1102,7 @@ D8.4 & Финален отчет и протокол за приемане & 0,7
 \draw[ln] (uk) -- (pm);
 \node[lv] at (-1.6,0) {Стратегическо\\ниво};
 \node[lv] at (-1.6,-1.45) {Управленско\\ниво};
-\node[font=\scriptsize\itshape, text=black!65] at (6.6,-4.3) {Оперативно ниво: ръководители на работни пакети и екипите им (общо 14 души)};
+\node[font=\scriptsize, text=black!65] at (6.6,-4.3) {Оперативно ниво: ръководители на работни пакети и екипите им (общо 14 души)};
 \end{tikzpicture}
 \caption{Организационна структура на проекта.}
 \label{fig:org}
@@ -1122,9 +1127,9 @@ D8.4 & Финален отчет и протокол за приемане & 0,7
 
 \textbf{Основни управленски дейности}
 
-\emph{Планиране и отчитане.} Планът от 8.1 е основата. Детайлно се планират само следващите два спринта, останалата работа е на ниво задача. Ръководителят отчита пред комитета всеки месец, а в месеци 3, 6 и 9 подготвя писмен отчет.
+\runin{Планиране и отчитане.} Планът от 8.1 е основата. Детайлно се планират само следващите два спринта, останалата работа е на ниво задача. Ръководителят отчита пред комитета всеки месец, а в месеци 3, 6 и 9 подготвя писмен отчет.
 
-\emph{Какво следим и как.} Контролът обхваща обхвата, графика, разходите, качеството и рисковете:
+\runin{Какво следим и как.} Контролът обхваща обхвата, графика, разходите, качеството и рисковете:
 \begin{itemize}
 \item \textbf{График:} изпълнени спрямо планирани задачи по Gantt диаграмата, с приоритет на критичния път. Междинните резултати MS1--MS6 са контролни точки: следващият етап разчита на тях само след приемане.
 \item \textbf{Разходи:} сравняваме планираната, свършената и платената работа (earned value). Ако индексът за срок или за разходи падне под 0,9, ръководителят предлага корекция. Таксите за LLM се следят седмично и имат твърд месечен лимит.
@@ -1132,11 +1137,11 @@ D8.4 & Финален отчет и протокол за приемане & 0,7
 \item \textbf{Обхват:} всяка заявка за промяна се записва, оценява се ефектът ѝ върху срока, бюджета и качеството и едва тогава се одобрява или отхвърля.
 \end{itemize}
 
-\emph{Взимане на решения.} Решенията се взимат на възможно най-ниското ниво. Технически въпрос в един пакет решава ръководителят му. Въпрос между пакети решава бордът с консенсус, а ако такъв няма, решава ръководителят на проекта. Промяна, която измества междинен резултат с повече от един спринт или бюджета на пакет с повече от 10\%, отива при управляващия комитет, който решава с мнозинство. Решенията се записват в wiki.
+\runin{Взимане на решения.} Решенията се взимат на възможно най-ниското ниво. Технически въпрос в един пакет решава ръководителят му. Въпрос между пакети решава бордът с консенсус, а ако такъв няма, решава ръководителят на проекта. Промяна, която измества междинен резултат с повече от един спринт или бюджета на пакет с повече от 10\%, отива при управляващия комитет, който решава с мнозинство. Решенията се записват в wiki.
 
-\emph{Конфликти.} Предотвратяваме ги с ясни роли, видими задачи и редовни срещи. Когато възникнат, първо търсим причината и решаваме проблема с участниците. Компромис ползваме, когато времето е малко, а налагане на решение от ръководителя само при спешни случаи, например инцидент по време на пилота.
+\runin{Конфликти.} Предотвратяваме ги с ясни роли, видими задачи и редовни срещи. Когато възникнат, първо търсим причината и решаваме проблема с участниците. Компромис ползваме, когато времето е малко, а налагане на решение от ръководителя само при спешни случаи, например инцидент по време на пилота.
 
-\emph{Управление на риска.} Рисковете се оценяват с вероятност (P: 0,2 ниска; 0,6 средна; 0,8 висока) и въздействие (I: от 0,1 много ниско до 0,5 много високо). Индексът P$\times$I определя приоритета. Регистърът се преглежда всеки месец и в началото на всеки етап.
+\runin{Управление на риска.} Рисковете се оценяват с вероятност (P: 0,2 ниска; 0,6 средна; 0,8 висока) и въздействие (I: от 0,1 много ниско до 0,5 много високо). Индексът P$\times$I определя приоритета. Регистърът се преглежда всеки месец и в началото на всеки етап.
 
 {\footnotesize
 \begin{xltabular}{\textwidth}{@{}L{3.7cm}C{0.6cm}C{0.6cm}C{0.8cm}YL{4.6cm}@{}}
@@ -1200,17 +1205,17 @@ SRE инженер & 1 & 3 & Разследване на инциденти, SLO
 %================================================================ литература
 \begin{thebibliography}{99}\small
 \setlength{\itemsep}{1pt}
-\bibitem{gartner} A. Lerner, \emph{The Cost of Downtime}, Gartner Blog, 2014.
-\bibitem{uptime} Uptime Institute, \emph{Annual Outage Analysis 2022}, 2022.
-\bibitem{sre} B. Beyer, C. Jones, J. Petoff, N. R. Murphy, \emph{Site Reliability Engineering: How Google Runs Production Systems}, O'Reilly, 2016.
-\bibitem{aiops} Gartner, \emph{Market Guide for AIOps Platforms}, Gartner Research, 2017.
+\bibitem{gartner} A. Lerner, The Cost of Downtime, Gartner Blog, 2014.
+\bibitem{uptime} Uptime Institute, Annual Outage Analysis 2022, 2022.
+\bibitem{sre} B. Beyer, C. Jones, J. Petoff, N. R. Murphy, Site Reliability Engineering: How Google Runs Production Systems, O'Reilly, 2016.
+\bibitem{aiops} Gartner, Market Guide for AIOps Platforms, Gartner Research, 2017.
 \bibitem{nis2} Директива (ЕС) 2022/2555 на Европейския парламент и на Съвета относно мерки за високо общо ниво на киберсигурност в Съюза (NIS2), ОВ L 333, 27.12.2022.
 \bibitem{zks} Закон за изменение и допълнение на Закона за киберсигурност, ДВ, бр. 17 от 13.02.2026~г.
 \bibitem{ddpp} Решение (ЕС) 2022/2481 на Европейския парламент и на Съвета за създаване на политическа програма „Цифрово десетилетие“ до 2030~г., ОВ L 323, 19.12.2022.
-\bibitem{ctb} Министерски съвет, \emph{Цифрова трансформация на България за периода 2020--2030~г.}, приет с РМС № 493 от 21.07.2020~г.
-\bibitem{pmbok} Project Management Institute, \emph{A Guide to the Project Management Body of Knowledge (PMBOK Guide)}, 7th ed., PMI, 2021.
-\bibitem{euro} Европейска комисия, \emph{България приема еврото от 1 януари 2026~г.}, Access2Markets, 2026.
-\bibitem{rates} Lemon.io, \emph{Software developer rates in Bulgaria}, данни за Q3 2026.
+\bibitem{ctb} Министерски съвет, Цифрова трансформация на България за периода 2020--2030~г., приет с РМС № 493 от 21.07.2020~г.
+\bibitem{pmbok} Project Management Institute, A Guide to the Project Management Body of Knowledge (PMBOK Guide), 7th ed., PMI, 2021.
+\bibitem{euro} Европейска комисия, България приема еврото от 1 януари 2026~г., Access2Markets, 2026.
+\bibitem{rates} Lemon.io, Software developer rates in Bulgaria, данни за Q3 2026.
 \end{thebibliography}
 
 \end{document}
